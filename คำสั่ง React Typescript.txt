@@ -1,0 +1,48 @@
+# ลง React TS
+npm create vite@latest test-project -- --template react-ts
+
+# รันโปรเจค
+npm run dev
+
+# ดูหน้าเว็บไปที่
+http://localhost:5173
+
+
+# ตัวจัดการหน้าในโปรเจค
+npm i react-router-dom
+
+
+# ลง Tailwind CSS
+npm i tailwindcss @tailwindcss/vite
+
+# ไปที่ไฟล์ vite.config.ts ที่ root เลย
+import { defineConfig } from 'vite'
+import tailwindcss from '@tailwindcss/vite'  #  --> ใส่บรรทัดนี้ลงไป
+export default defineConfig({
+  plugins: [
+    tailwindcss(),  #  --> ใส่บรรทัดนี้ลงไป
+  ],
+})
+
+# ใน src/index.css ใส่
+@import "tailwindcss";
+
+# ใน index.html ที่ root เพิ่ม
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link href="/src/style.css" rel="stylesheet">  #  --> ใส่บรรทัดนี้ลงไป
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>test-project</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
+
+# init tailwind css
+npx tailwindcss init
